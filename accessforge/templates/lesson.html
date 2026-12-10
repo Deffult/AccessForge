@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" dir="{{DIR}}" data-theme="{{THEME}}" data-font="{{FONT}}" data-focus="off" data-terms="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="AccessForge {{VERSION}}">
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}
+{{SETTINGS_CSS}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">{{SKIP}}</a>
+<div id="af-progress" role="progressbar" aria-label="{{PROGRESS_ARIA}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="af-progress-bar"></div></div>
+<p id="af-progress-label" class="progress-label" aria-hidden="true" hidden></p>
+<div class="container">
+<header class="page-header">
+<h1 dir="{{TITLE_DIR}}">{{TITLE}}</h1>
+<p class="meta">{{META}}</p>
+<noscript><p class="hint">{{NOSCRIPT}}</p></noscript>
+{{CONTROLS}}
+</header>
+<div class="layout">
+<nav class="toc" aria-label="{{CONTENTS}}">
+<details id="af-toc" open>
+<summary>{{CONTENTS}}</summary>
+<ol>
+{{TOC}}
+</ol>
+</details>
+</nav>
+<main id="main" tabindex="-1">
+<article>
+{{BODY}}
+</article>
+</main>
+</div>
+<footer class="page-footer">
+<p>{{FOOTER}}</p>
+</footer>
+</div>
+<script type="application/json" id="af-config">{{CONFIG}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

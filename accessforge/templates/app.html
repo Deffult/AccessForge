@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AccessForge</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#input" data-i18n="skip">انتقل إلى المحتوى</a>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">A</span>
+    <div>
+      <h1>AccessForge</h1>
+      <p class="tag" data-i18n="tagline"></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge" data-i18n="offline_badge"></span>
+    <button type="button" class="btn ghost" id="lang-toggle" aria-label="Switch language / تبديل اللغة">EN</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="card input-card" aria-labelledby="in-h">
+    <h2 id="in-h" data-i18n="step1"></h2>
+
+    <div class="row wrap">
+      <span class="muted" data-i18n="try_sample"></span>
+      <button type="button" class="chip" id="sample-ar" data-i18n="sample_ar"></button>
+      <button type="button" class="chip" id="sample-en" data-i18n="sample_en"></button>
+    </div>
+
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <span data-i18n="drop"></span>
+    </label>
+
+    <label for="input" class="lbl" data-i18n="paste"></label>
+    <textarea id="input" dir="auto" rows="14" spellcheck="false"></textarea>
+
+    <div class="grid2">
+      <div>
+        <label for="title" class="lbl" data-i18n="title_opt"></label>
+        <input type="text" id="title" dir="auto" maxlength="200">
+      </div>
+      <div>
+        <label for="language" class="lbl" data-i18n="language"></label>
+        <select id="language">
+          <option value="auto" data-i18n="lang_auto"></option>
+          <option value="ar">العربية (RTL)</option>
+          <option value="en">English (LTR)</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="section" class="lbl"><span data-i18n="section_size"></span>: <output id="section-out" dir="ltr">250</output></label>
+      <input type="range" id="section" min="50" max="1000" step="50" value="250" aria-describedby="section-hint">
+      <p class="hint" id="section-hint" data-i18n="section_hint"></p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="clear" data-i18n="clear"></button>
+      <span id="status" class="muted" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card output-card" aria-labelledby="out-h">
+    <h2 id="out-h" data-i18n="step2"></h2>
+    <div class="tabs" role="tablist" aria-labelledby="out-h">
+      <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true" data-i18n="tab_preview"></button>
+      <button role="tab" id="tab-insights" aria-controls="panel-insights" aria-selected="false" tabindex="-1" data-i18n="tab_insights"></button>
+      <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false" tabindex="-1" data-i18n="tab_glossary"></button>
+      <button role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1" data-i18n="tab_review"></button>
+      <button role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1" data-i18n="tab_export"></button>
+    </div>
+
+    <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
+      <fieldset class="look">
+        <legend data-i18n="look"></legend>
+        <div class="grid4">
+          <div><label for="theme" class="lbl" data-i18n="theme"></label>
+            <select id="theme">
+              <option value="auto" data-i18n="theme_auto"></option>
+              <option value="light" data-i18n="theme_light"></option>
+              <option value="dark" data-i18n="theme_dark"></option>
+              <option value="high-contrast" data-i18n="theme_hc"></option>
+              <option value="cream" data-i18n="theme_cream"></option>
+              <option value="blue-tint" data-i18n="theme_blue"></option>
+            </select></div>
+          <div><label for="font" class="lbl" data-i18n="font"></label>
+            <select id="font">
+              <option value="default" data-i18n="font_default"></option>
+              <option value="dyslexia" data-i18n="font_dyslexia"></option>
+              <option value="serif" data-i18n="font_serif"></option>
+            </select></div>
+          <div><label for="fsize" class="lbl"><span data-i18n="font_size"></span>: <output id="fsize-out" dir="ltr">18</output></label>
+            <input type="range" id="fsize" min="14" max="32" step="1" value="18"></div>
+          <div><label for="lspace" class="lbl"><span data-i18n="line_spacing"></span>: <output id="lspace-out" dir="ltr">1.7</output></label>
+            <input type="range" id="lspace" min="1.2" max="2.4" step="0.1" value="1.7"></div>
+        </div>
+      </fieldset>
+      <div class="preview-bar">
+        <span class="muted" id="preview-meta"></span>
+        <a class="btn ghost" id="open-tab" target="_blank" rel="noopener" hidden data-i18n="open_tab"></a>
+      </div>
+      <div class="empty" id="empty" data-i18n="empty"></div>
+      <iframe id="preview" title="Lesson preview" sandbox="allow-scripts" hidden></iframe>
+    </div>
+
+    <div role="tabpanel" id="panel-insights" aria-labelledby="tab-insights" hidden>
+      <div id="insights"></div>
+    </div>
+
+    <div role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" hidden>
+      <p class="hint" data-i18n="gloss_intro"></p>
+      <form id="gloss-form" class="grid2 gform" autocomplete="off">
+        <div><label for="g-term" class="lbl" data-i18n="g_term"></label><input type="text" id="g-term" dir="auto" maxlength="100" required></div>
+        <div><label for="g-def" class="lbl" data-i18n="g_def"></label><input type="text" id="g-def" dir="auto" maxlength="1000"></div>
+        <div class="row"><button type="submit" class="btn primary" id="g-save" data-i18n="g_add"></button>
+          <button type="button" class="btn" id="g-cancel" hidden data-i18n="cancel"></button></div>
+      </form>
+      <div class="row wrap">
+        <label for="g-search" class="visually-hidden" data-i18n="g_search"></label>
+        <input type="search" id="g-search" dir="auto" data-i18n-ph="g_search">
+        <button type="button" class="btn" id="g-export" data-i18n="g_export"></button>
+        <label class="btn" for="g-import" data-i18n="g_import"></label>
+        <input type="file" id="g-import" accept="application/json,.json" class="visually-hidden">
+      </div>
+      <ul id="g-list" class="glist"></ul>
+    </div>
+
+    <div role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+      <p class="hint" data-i18n="review_intro"></p>
+      <div class="row wrap">
+        <label for="r-mode" class="lbl inline" data-i18n="r_mode"></label>
+        <select id="r-mode" class="auto">
+          <option value="t2d" data-i18n="r_t2d"></option>
+          <option value="d2t" data-i18n="r_d2t"></option>
+        </select>
+        <label class="check"><input type="checkbox" id="r-all"> <span data-i18n="r_all"></span></label>
+      </div>
+      <p id="r-stats" class="muted" role="status" aria-live="polite"></p>
+      <div id="r-card" class="rcard" hidden>
+        <p class="r-label muted" id="r-label"></p>
+        <p class="r-front" id="r-front" dir="auto"></p>
+        <p class="r-back" id="r-back" dir="auto" hidden></p>
+        <div class="row wrap">
+          <button type="button" class="btn primary" id="r-show" data-i18n="r_show"></button>
+          <button type="button" class="btn" id="r-again" hidden data-i18n="r_again"></button>
+          <button type="button" class="btn primary" id="r-good" hidden data-i18n="r_good"></button>
+        </div>
+      </div>
+      <p id="r-empty" class="empty" hidden></p>
+      <div class="row"><button type="button" class="btn ghost" id="r-reset" data-i18n="r_reset"></button></div>
+    </div>
+
+    <div role="tabpanel" id="panel-export" aria-labelledby="tab-export" hidden>
+      <p class="hint" data-i18n="export_intro"></p>
+      <div class="dl-grid">
+        <button type="button" class="dl" id="dl-zip"><strong data-i18n="dl_zip"></strong><span data-i18n="dl_zip_d"></span></button>
+        <button type="button" class="dl" id="dl-epub"><strong data-i18n="dl_epub"></strong><span data-i18n="dl_epub_d"></span></button>
+        <button type="button" class="dl" id="dl-html"><strong data-i18n="dl_html"></strong><span data-i18n="dl_html_d"></span></button>
+        <button type="button" class="dl" id="dl-txt"><strong data-i18n="dl_txt"></strong><span data-i18n="dl_txt_d"></span></button>
+        <button type="button" class="dl" id="dl-print"><strong data-i18n="dl_print"></strong><span data-i18n="dl_print_d"></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="footer"></p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

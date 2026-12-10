@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accessforge"
+version = "0.4.0"
+description = "Offline-first toolkit that turns lessons into accessible study packs (Arabic and English)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["accessibility", "education", "offline", "arabic", "dyslexia", "rtl"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Education",
+]
+dependencies = []
+
+[project.scripts]
+accessforge = "accessforge.cli:main"
+
+[tool.setuptools]
+packages = ["accessforge"]
+
+[tool.setuptools.package-data]
+accessforge = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

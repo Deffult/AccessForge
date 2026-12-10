@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+output/
+
+# built by tools/build_static.py (CI rebuilds it)
+site/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+id_rsa
+
+# Python and local development
+venv/
+.pyvenv/
+*.log
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
