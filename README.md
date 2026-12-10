@@ -72,7 +72,7 @@ AccessForge addresses the **presentation and navigation** side of this challenge
 ### Run Directly from Source
 
 ```bash
-git clone <your-repository-url> accessforge
+git clone https://github.com/Deffult/AccessForge.git
 cd accessforge
 
 # Launch the local web app in your browser
